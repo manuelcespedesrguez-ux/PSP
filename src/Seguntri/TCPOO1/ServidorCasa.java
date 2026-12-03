@@ -4,7 +4,7 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 
-public class Servidor2Objeto {
+public class ServidorCasa {
 
     @SuppressWarnings("unchecked")
     public static void main(String[] arg) throws IOException, ClassNotFoundException {
@@ -19,7 +19,7 @@ public class Servidor2Objeto {
 
         ArrayList<Casa> listaCasas = (ArrayList<Casa>) inObjeto.readObject();
 
-        String respuesta = Logica.generarValoracion(listaCasas);
+        String respuesta = LogicaCasa.generarValoracion(listaCasas);
 
         outObjeto.writeObject(respuesta);
         outObjeto.flush();

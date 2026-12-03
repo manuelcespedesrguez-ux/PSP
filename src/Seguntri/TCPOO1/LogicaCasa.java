@@ -2,7 +2,7 @@ package Seguntri.TCPOO1;
 
 import java.util.ArrayList;
 
-public class Logica {
+public class LogicaCasa {
     
     public static int calcularPrecioCasa(Casa c) {
         int precio = (c.getHabitaciones() * 75) + (c.getBanos() * 50);

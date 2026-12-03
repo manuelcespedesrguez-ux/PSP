@@ -5,7 +5,7 @@ import java.net.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Cliente2Objeto {
+public class ClienteCasa {
 
     public static void main(String[] arg) throws IOException, ClassNotFoundException {
         String Host = "localhost";
