@@ -6,6 +6,7 @@ import java.util.ArrayList;
 
 public class ServidorTicket {
 
+    @SuppressWarnings("unchecked")
     public static void main(String[] arg) throws IOException, ClassNotFoundException {
         int numeroPuerto = 6000;
         ServerSocket servidor = new ServerSocket(numeroPuerto);
