@@ -1,4 +1,4 @@
-package Seguntri.TCPOO1;
+package Seguntri.TCPOO1.Casa;
 
 import java.util.ArrayList;
 

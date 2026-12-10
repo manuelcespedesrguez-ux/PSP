@@ -1,10 +1,10 @@
-package Seguntri.TCPOO1;
+package Seguntri.TCPOO1.Casa;
 
 import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 
-public class ServidorTicket {
+public class ServidorCasa {
 
     @SuppressWarnings("unchecked")
     public static void main(String[] arg) throws IOException, ClassNotFoundException {
@@ -17,13 +17,13 @@ public class ServidorTicket {
         outObjeto.flush();
         ObjectInputStream inObjeto = new ObjectInputStream(cliente.getInputStream());
 
-        ArrayList<Producto> carrito = (ArrayList<Producto>) inObjeto.readObject();
+        ArrayList<Casa> listaCasas = (ArrayList<Casa>) inObjeto.readObject();
 
-        String ticketGenerado = LogicaTicket.generarTicket(carrito);
+        String respuesta = LogicaCasa.generarValoracion(listaCasas);
 
-        outObjeto.writeObject(ticketGenerado);
+        outObjeto.writeObject(respuesta);
         outObjeto.flush();
-        System.out.println("Ticket enviado al cliente.");
+        System.out.println("Valoración enviada al cliente.");
 
         outObjeto.close();
         inObjeto.close();
