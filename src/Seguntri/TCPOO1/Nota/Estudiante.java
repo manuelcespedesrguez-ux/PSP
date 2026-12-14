@@ -58,11 +58,11 @@ public class Estudiante {
         }
     }
 
-    public void mostrarResultados(double media1, double media2, double mediaTotal) {
+    public void mostrarResultados(int media1, int media2, int mediaTotal) {
         System.out.println("\n=== CERTIFICADO DE NOTAS DAM ===");
-        System.out.printf("Media de 1º curso: %.2f%n", media1);
-        System.out.printf("Media de 2º curso: %.2f%n", media2);
-        System.out.printf("Media total:       %.2f%n", mediaTotal);
+        System.out.printf("Media de 1º curso: %d%n", media1);
+        System.out.printf("Media de 2º curso: %d%n", media2);
+        System.out.printf("Media total:       %d%n", mediaTotal);
     }
 
     public void cerrar() {

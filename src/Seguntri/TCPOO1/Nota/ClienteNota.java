@@ -24,9 +24,9 @@ public class ClienteNota {
             salida.writeObject(asignaturas);
             salida.flush();
 
-            double mediaPrimero = entrada.readDouble();
-            double mediaSegundo = entrada.readDouble();
-            double mediaTotal = entrada.readDouble();
+            int mediaPrimero = entrada.readInt();
+            int mediaSegundo = entrada.readInt();
+            int mediaTotal = entrada.readInt();
 
             // Mostramos los resultados
             ui.mostrarResultados(mediaPrimero, mediaSegundo, mediaTotal);

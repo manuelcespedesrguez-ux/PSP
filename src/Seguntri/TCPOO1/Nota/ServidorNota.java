@@ -26,14 +26,14 @@ public class ServidorNota {
                 @SuppressWarnings("unchecked")
                 ArrayList<Asignatura> lista = (ArrayList<Asignatura>) entrada.readObject();
 
-                double mediaPrimero = gestor.calcularMediaCurso(lista, 1);
-                double mediaSegundo = gestor.calcularMediaCurso(lista, 2);
-                double mediaTotal = gestor.calcularMediaTotal(lista);
+                int mediaPrimero = gestor.calcularMediaCurso(lista, 1);
+                int mediaSegundo = gestor.calcularMediaCurso(lista, 2);
+                int mediaTotal = gestor.calcularMediaTotal(lista);
 
-                // Enviamos los resultados
-                salida.writeDouble(mediaPrimero);
-                salida.writeDouble(mediaSegundo);
-                salida.writeDouble(mediaTotal);
+                // Enviamos los resultados como enteros
+                salida.writeInt(mediaPrimero);
+                salida.writeInt(mediaSegundo);
+                salida.writeInt(mediaTotal);
 
                 System.out.println("Resultados enviados al cliente.");
             }
