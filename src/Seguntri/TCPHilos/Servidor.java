@@ -4,28 +4,31 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
 
 public class Servidor {
     
-     public static void main(String[] args) {
-        int puerto = 6000;
-        
-        try (ServerSocket servidor = new ServerSocket(puerto)) {
-            System.out.println("Servidor iniciado en el puerto " + puerto + ". Esperando clientes...");
-            
-            while (true) {
-                // Espera a que se conecte un cliente
-                Socket cliente = servidor.accept();
-                System.out.println("Nuevo cliente conectado desde: " + cliente.getInetAddress() + ":" + cliente.getPort());
-                
-                // Crea y arranca un hilo independiente para atender a este cliente
-                HiloServidor hilo = new HiloServidor(cliente);
-                hilo.start();
+      public static void main(String[] args) throws IOException {
+        int port = 6000;
+
+        try (ServerSocket servidor = new ServerSocket(port)) {
+            // Si pasan 30 segundos sin nuevas conexiones, accept() salta por timeout ESTE METODO lo vimos en teoria
+            servidor.setSoTimeout(30_000);
+            System.out.println("Servidor iniciado en el puerto " + port + "...");
+
+            boolean activo = true;
+            while (activo) {
+                try {
+                    Socket cliente = servidor.accept();
+                    HiloServidor hilo = new HiloServidor(cliente);
+                    hilo.start();
+                } catch (SocketTimeoutException e) {
+                    System.out.println("Tiempo de espera agotado sin nuevos clientes. Cerrando servidor...");
+                    activo = false;
+                }
             }
-        } catch (IOException e) {
-            System.err.println("Error en el servidor: " + e.getMessage());
-            e.printStackTrace();
         }
+        System.out.println("Servidor cerrado correctamente.");
     }
 }
 
